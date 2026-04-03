@@ -11,7 +11,22 @@ PlaySprint is a mobile-first mini-games platform built with Next.js App Router, 
 - Lightweight sound effects with a global toggle
 - Lazy-loaded game routes for fast first paint
 - Canvas-based arcade games plus quick interaction games
-- New IT-themed office-break games for extra personality
+- IT-themed office-break games for extra personality
+
+## Product Flow
+
+```mermaid
+flowchart TD
+    A[User lands on PlaySprint] --> B[Homepage loads daily challenge and stats]
+    B --> C[User picks a game]
+    C --> D[Route lazy-loads game client]
+    D --> E[Game starts instantly]
+    E --> F[Gameplay updates score and progress]
+    F --> G[localStorage saves streaks high scores and last played game]
+    G --> H[User copies or shares result]
+    H --> I[User restarts or jumps to another game]
+    I --> B
+```
 
 ## Current Games
 
@@ -35,8 +50,8 @@ PlaySprint is a mobile-first mini-games platform built with Next.js App Router, 
 ## Branding
 
 - Website name: `PlaySprint`
-- Primary logo asset: [public/logo-playsprint.svg](C:\Users\KK COMPUTERS\Documents\PlaySprint\public\logo-playsprint.svg)
-- Shared logo component: [components/shared/BrandLogo.tsx](C:\Users\KK COMPUTERS\Documents\PlaySprint\components\shared\BrandLogo.tsx)
+- Primary logo asset: `public/logo-playsprint.svg`
+- Shared logo component: `components/shared/BrandLogo.tsx`
 
 The logo is a custom, code-native SVG mark built for speed and crisp rendering. It is wired into the top navigation and app metadata.
 
@@ -51,13 +66,13 @@ The logo is a custom, code-native SVG mark built for speed and crisp rendering. 
 
 ## Project Structure
 
-- [app](C:\Users\KK COMPUTERS\Documents\PlaySprint\app): routes and App Router entrypoints
-- [components/games](C:\Users\KK COMPUTERS\Documents\PlaySprint\components\games): all game implementations
-- [components/shared](C:\Users\KK COMPUTERS\Documents\PlaySprint\components\shared): cards, shell, brand, share controls, homepage modules
-- [data](C:\Users\KK COMPUTERS\Documents\PlaySprint\data): game metadata and daily word source
-- [hooks](C:\Users\KK COMPUTERS\Documents\PlaySprint\hooks): reusable hooks for loops, keyboard, local storage, sound, and timers
-- [lib](C:\Users\KK COMPUTERS\Documents\PlaySprint\lib): storage logic and shared types
-- [public](C:\Users\KK COMPUTERS\Documents\PlaySprint\public): brand assets
+- `app/`: routes and App Router entrypoints
+- `components/games/`: all game implementations
+- `components/shared/`: cards, shell, brand, share controls, homepage modules
+- `data/`: game metadata and daily word source
+- `hooks/`: reusable hooks for loops, keyboard, local storage, sound, and timers
+- `lib/`: storage logic and shared types
+- `public/`: brand assets
 
 ## Local Storage Model
 
@@ -74,12 +89,12 @@ PlaySprint stores lightweight user state in the browser:
 }
 ```
 
-Main storage logic lives in [lib/storage.ts](C:\Users\KK COMPUTERS\Documents\PlaySprint\lib\storage.ts).
+Main storage logic lives in `lib/storage.ts`.
 
 ## Performance Notes
 
 - Each game route uses dynamic imports so game code is only loaded when needed.
-- Arcade loops rely on `requestAnimationFrame` through [hooks/useGameLoop.ts](C:\Users\KK COMPUTERS\Documents\PlaySprint\hooks\useGameLoop.ts).
+- Arcade loops rely on `requestAnimationFrame` through `hooks/useGameLoop.ts`.
 - The homepage stays lightweight and mostly static.
 - The logo is SVG-based and local, so no extra branding fetch is needed.
 - External state is avoided in favor of compact local component state and refs.
@@ -115,11 +130,11 @@ npm run build
 
 ## Notable Files
 
-- Homepage: [app/page.tsx](C:\Users\KK COMPUTERS\Documents\PlaySprint\app\page.tsx)
-- App shell: [components/layout/AppShell.tsx](C:\Users\KK COMPUTERS\Documents\PlaySprint\components\layout\AppShell.tsx)
-- Daily challenge: [components/shared/DailyChallenge.tsx](C:\Users\KK COMPUTERS\Documents\PlaySprint\components\shared\DailyChallenge.tsx)
-- Shared game shell: [components/shared/GameShell.tsx](C:\Users\KK COMPUTERS\Documents\PlaySprint\components\shared\GameShell.tsx)
-- Game catalog: [data/games.ts](C:\Users\KK COMPUTERS\Documents\PlaySprint\data\games.ts)
+- Homepage: `app/page.tsx`
+- App shell: `components/layout/AppShell.tsx`
+- Daily challenge: `components/shared/DailyChallenge.tsx`
+- Shared game shell: `components/shared/GameShell.tsx`
+- Game catalog: `data/games.ts`
 
 ## Future Ideas
 
