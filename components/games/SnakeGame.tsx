@@ -77,12 +77,14 @@ export default function SnakeGame() {
     if (!next) {
       return;
     }
+
     const current = directionRef.current;
     const invalid =
       (current === "up" && next === "down") ||
       (current === "down" && next === "up") ||
       (current === "left" && next === "right") ||
       (current === "right" && next === "left");
+
     if (!invalid) {
       nextDirectionRef.current = next;
     }
@@ -153,11 +155,13 @@ export default function SnakeGame() {
     if (!context) {
       return;
     }
+
     const size = canvas.width / gridSize;
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.fillStyle = "#07101d";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.fillStyle = "#18263f";
+
     for (let x = 0; x < gridSize; x += 1) {
       for (let y = 0; y < gridSize; y += 1) {
         context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
@@ -184,11 +188,15 @@ export default function SnakeGame() {
       context.fillStyle = "rgba(8, 17, 31, 0.72)";
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = "#ffffff";
-      context.font = "bold 20px sans-serif";
+      context.font = "bold 36px sans-serif";
       context.textAlign = "center";
-      context.fillText("Game Over", canvas.width / 2, canvas.height / 2 - 8);
-      context.font = "14px sans-serif";
-      context.fillText("Tap restart for another run", canvas.width / 2, canvas.height / 2 + 18);
+      context.fillText("Game Over", canvas.width / 2, canvas.height / 2 - 20);
+      context.font = "20px sans-serif";
+      context.fillText(
+        "Tap restart for another run",
+        canvas.width / 2,
+        canvas.height / 2 + 18
+      );
     }
   };
 
@@ -197,7 +205,7 @@ export default function SnakeGame() {
   }, [running, score, tick]);
 
   const shareText = useMemo(
-    () => getScoreShareText("Snake Score", score, "🐍🔥"),
+    () => getScoreShareText("Snake Score", score, "\u{1F40D}\u{1F525}"),
     [score]
   );
 
@@ -213,23 +221,23 @@ export default function SnakeGame() {
       <div className="space-y-4">
         <canvas
           ref={canvasRef}
-          width={360}
-          height={360}
-          className="w-full rounded-[20px] border border-white/10 bg-[#07101d]"
+          width={720}
+          height={720}
+          className="aspect-square w-full rounded-[24px] border border-white/10 bg-[#07101d]"
         />
-        <div className="grid grid-cols-3 gap-2 sm:hidden">
+        <div className="grid grid-cols-2 gap-2 sm:hidden">
           {[
-            ["←", "left"],
-            ["↑", "up"],
-            ["→", "right"],
-            ["↓", "down"]
+            ["Left", "left"],
+            ["Up", "up"],
+            ["Right", "right"],
+            ["Down", "down"]
           ].map(([label, direction]) => (
             <button
               key={direction}
               onClick={() => {
                 nextDirectionRef.current = direction as Direction;
               }}
-              className="rounded-2xl bg-white/10 p-3 text-lg font-bold"
+              className="rounded-2xl bg-white/10 p-3 text-base font-bold"
             >
               {label}
             </button>

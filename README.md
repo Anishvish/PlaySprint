@@ -1,36 +1,47 @@
 # PlaySprint
 
-PlaySprint is a mobile-first mini-games platform built with Next.js App Router, React, Tailwind CSS, Framer Motion, and localStorage. It is designed for instant play, fast repeat sessions, daily streaks, and shareable score moments.
+PlaySprint is a fast, mobile-first mini-games platform built with Next.js App Router, React, Tailwind CSS, Framer Motion, and localStorage. It focuses on instant play, daily streaks, shareable scores, and short sessions that feel polished on both phone and desktop.
+
+## What Changed Recently
+
+- Redesigned the homepage with a fuller, more premium visual style
+- Improved motion, depth, and card presentation across the UI
+- Expanded the game shell so game pages feel much closer to full-screen
+- Reduced empty space and made layouts denser on mobile
+- Added two more recognizable games:
+  - `Street Cricket`
+  - `Tic Tac Toe`
+- Kept all routes frontend-only and localStorage-backed
 
 ## Highlights
 
-- Instant play with no login or backend
+- Instant play with no login
 - Daily challenge rotation with streak tracking
-- Shareable results with copy and `navigator.share` support
-- Mobile-first game layouts with visible restart actions
-- Lightweight sound effects with a global toggle
-- Lazy-loaded game routes for fast first paint
-- Canvas-based arcade games plus quick interaction games
-- IT-themed office-break games for extra personality
+- Copy/share result flows for repeat engagement
+- Larger gameplay areas for phone and desktop
+- Mobile-friendly controls where needed
+- Lightweight sound with a global toggle
+- Dynamic game route loading for fast first paint
+- Arcade games, office-mode games, and classic games in one app
 
 ## Product Flow
 
 ```mermaid
 flowchart TD
-    A[User lands on PlaySprint] --> B[Homepage loads daily challenge and stats]
+    A[User lands on PlaySprint] --> B[Homepage loads daily challenge, stats, and game sections]
     B --> C[User picks a game]
-    C --> D[Route lazy-loads game client]
-    D --> E[Game starts instantly]
-    E --> F[Gameplay updates score and progress]
-    F --> G[localStorage saves streaks high scores and last played game]
-    G --> H[User copies or shares result]
+    C --> D[Game route lazy-loads the client component]
+    D --> E[Game opens in the larger full-screen shell]
+    E --> F[Gameplay updates score, streak-related activity, and high scores]
+    F --> G[localStorage saves state]
+    G --> H[User shares result or copies score]
     H --> I[User restarts or jumps to another game]
     I --> B
 ```
 
 ## Current Games
 
-### Core arcade games
+### Arcade
 
 - `Snake Rush` at `/games/snake`
 - `Word Guess` at `/games/word-guess`
@@ -41,11 +52,24 @@ flowchart TD
 - `Block Puzzle` at `/games/block-puzzle`
 - `Idle Clicker` at `/games/idle-clicker`
 
-### Office mode games
+### Office Mode
 
 - `Bug Smash` at `/games/bug-smash`
 - `Ticket Triage` at `/games/ticket-triage`
 - `Deploy Dash` at `/games/deploy-dash`
+
+### Classics
+
+- `Street Cricket` at `/games/cricket`
+- `Tic Tac Toe` at `/games/tic-tac-toe`
+
+## UI and Experience
+
+- Full-bleed layered backgrounds and stronger visual hierarchy
+- Bigger game layout using a wider, taller game shell
+- Better mobile spacing and reduced dead space
+- Richer cards, spotlight sections, and clearer homepage grouping
+- Fast restart and quick-next-game flow on each game page
 
 ## Branding
 
@@ -53,26 +77,27 @@ flowchart TD
 - Primary logo asset: `public/logo-playsprint.svg`
 - Shared logo component: `components/shared/BrandLogo.tsx`
 
-The logo is a custom, code-native SVG mark built for speed and crisp rendering. It is wired into the top navigation and app metadata.
+The PlaySprint logo is a custom SVG, so it stays crisp and lightweight.
 
 ## Tech Stack
 
 - Next.js 16 App Router
-- React 19 functional components
+- React 19
 - Tailwind CSS
-- Framer Motion for lightweight UI interactions
-- HTML5 Canvas for animation-heavy games
-- localStorage for persistence
+- Framer Motion
+- HTML5 Canvas
+- localStorage
 
 ## Project Structure
 
-- `app/`: routes and App Router entrypoints
-- `components/games/`: all game implementations
-- `components/shared/`: cards, shell, brand, share controls, homepage modules
-- `data/`: game metadata and daily word source
-- `hooks/`: reusable hooks for loops, keyboard, local storage, sound, and timers
-- `lib/`: storage logic and shared types
-- `public/`: brand assets
+- `app/`: App Router routes and entrypoints
+- `components/games/`: game implementations
+- `components/shared/`: homepage sections, cards, shell, sharing, branding
+- `components/layout/`: app shell and top navigation
+- `data/`: game catalog and word data
+- `hooks/`: reusable hooks for loops, keyboard, timer, storage, and sound
+- `lib/`: storage helpers and shared types
+- `public/`: logo and static assets
 
 ## Local Storage Model
 
@@ -89,57 +114,77 @@ PlaySprint stores lightweight user state in the browser:
 }
 ```
 
-Main storage logic lives in `lib/storage.ts`.
+Main logic lives in `lib/storage.ts`.
 
 ## Performance Notes
 
-- Each game route uses dynamic imports so game code is only loaded when needed.
-- Arcade loops rely on `requestAnimationFrame` through `hooks/useGameLoop.ts`.
-- The homepage stays lightweight and mostly static.
-- The logo is SVG-based and local, so no extra branding fetch is needed.
-- External state is avoided in favor of compact local component state and refs.
+- Each game route uses dynamic imports
+- Game loops use `requestAnimationFrame`
+- The homepage remains mostly static and lightweight
+- The app avoids backend calls entirely
+- SVG branding keeps asset overhead low
 
-## Viral and Engagement Features
+## Engagement Features
 
-- Daily challenge card on the homepage
-- Daily streak tracking
+- Daily challenge card
+- Streak tracking
 - High-score persistence
-- “Copy Score” and native share support
-- Random next-game suggestion on every game page
-- Fast restart from a persistent action
-- Light confetti bursts on wins
-- Office-mode cards that make the platform feel more memorable and social
+- Copy Score button
+- Native share support where available
+- Random next-game suggestion
+- Confetti bursts on wins
+- Quick-replay flow with visible restart actions
 
-## Run Locally
+## Running Locally
+
+### Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Then open [http://localhost:3000](http://localhost:3000).
 
-## Production Check
-
-Verified in this workspace with:
+### Production Build
 
 ```bash
-npm install
 npm run build
 ```
 
-## Notable Files
+### Run the Production Build Locally
+
+After building:
+
+```bash
+npm run start
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+## Verified Commands
+
+The project has been verified with:
+
+```bash
+npm install
+node_modules\.bin\tsc.cmd --noEmit
+npm run build
+```
+
+## Important Files
 
 - Homepage: `app/page.tsx`
+- Global styles: `app/globals.css`
 - App shell: `components/layout/AppShell.tsx`
-- Daily challenge: `components/shared/DailyChallenge.tsx`
-- Shared game shell: `components/shared/GameShell.tsx`
+- Daily challenge section: `components/shared/DailyChallenge.tsx`
+- Full-screen game layout: `components/shared/GameShell.tsx`
 - Game catalog: `data/games.ts`
 
 ## Future Ideas
 
-- Weekly challenge mode
+- More classic games and local multiplayer options
 - Screenshot-style share cards
-- Fake leaderboard UI backed by a future API
-- More work-themed games like “Standup Sprint” or “Merge Conflict Panic”
-- Achievement badges and streak milestones
+- Achievements and streak milestones
+- Mock leaderboard UI ready for future backend integration
+- More visual themes per game
